@@ -29,7 +29,7 @@ public class APIClient {
      */
     public Response createRecord(Object data) {
         return getRequestSpec()
-                .header("Authorization", "Bearer " + APIConfig.API_KEY)
+            .header("x-api-key", APIConfig.API_KEY)
                 .body(data)
                 .post(APIConfig.API_VERSION + APIConfig.RECORDS_ENDPOINT + "?project_id=" + APIConfig.PROJECT_ID);
     }
@@ -39,8 +39,8 @@ public class APIClient {
      */
     public Response getRecordById(String id) {
         return getRequestSpec()
-                .header("Authorization", "Bearer " + APIConfig.API_KEY)
-                .get(APIConfig.API_VERSION + APIConfig.RECORDS_ENDPOINT + "/" + id + "?project_id=" + APIConfig.PROJECT_ID);
+            .header("x-api-key", APIConfig.API_KEY)
+            .get(APIConfig.API_VERSION + APIConfig.RECORDS_ENDPOINT + "/" + id + "?project_id=" + APIConfig.PROJECT_ID);
     }
 
     /**
@@ -48,9 +48,9 @@ public class APIClient {
      */
     public Response updateRecord(String id, Object data) {
         return getRequestSpec()
-                .header("Authorization", "Bearer " + APIConfig.API_KEY)
-                .body(data)
-                .put(APIConfig.API_VERSION + APIConfig.RECORDS_ENDPOINT + "/" + id + "?project_id=" + APIConfig.PROJECT_ID);
+            .header("x-api-key", APIConfig.API_KEY)
+            .body(data)
+            .put(APIConfig.API_VERSION + APIConfig.RECORDS_ENDPOINT + "/" + id + "?project_id=" + APIConfig.PROJECT_ID);
     }
     
     /**

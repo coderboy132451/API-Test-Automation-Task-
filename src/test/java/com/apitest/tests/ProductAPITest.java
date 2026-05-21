@@ -68,11 +68,17 @@ public class ProductAPITest {
         assertEquals(response.getStatusCode(), APIConfig.STATUS_OK, "Expected 200 for GET record");
 
         // Validate returned data contains expected fields
-        String name = response.jsonPath().getString("data.name");
+        String name = response.jsonPath().getString("data.data.name");
         Float price = null;
-        try { price = response.jsonPath().getFloat("data.price"); } catch (Exception ignored) {}
-        String category = response.jsonPath().getString("data.category");
-        Boolean inStock = response.jsonPath().getBoolean("data.in_stock");
+        try { price = response.jsonPath().getFloat("data.data.price"); } catch (Exception ignored) {}
+        String category = response.jsonPath().getString("data.data.category");
+        Object inStockObj = response.jsonPath().get("data.data.in_stock");
+        Boolean inStock = null;
+        if (inStockObj instanceof Boolean) {
+            inStock = (Boolean) inStockObj;
+        } else if (inStockObj != null) {
+            inStock = Boolean.valueOf(String.valueOf(inStockObj));
+        }
 
         assertEquals(name, "newcheck", "Name should match");
         assertNotNull(price, "Price should be present");
